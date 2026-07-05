@@ -302,6 +302,17 @@ const Index = () => {
           onEditIncome={handleEditIncome}
           onAddClick={() => setIsAddModalOpen(true)}
         />
+        {hasMoreActivities && (
+          <div className="flex justify-center mt-3">
+            <button
+              onClick={() => setActivitiesLimit(prev => prev + 5)}
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors px-4 py-2 rounded-md hover:bg-accent"
+            >
+              Visa fler
+              <ChevronDown size={16} />
+            </button>
+          </div>
+        )}
       </main>
 
       {/* Add FAB */}
