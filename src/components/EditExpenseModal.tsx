@@ -4,10 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { GroupMember } from "@/hooks/useGroups";
-import { Expense, ExpenseSplit, ExpenseRepeat } from "@/hooks/useExpenses";
+import { Expense, ExpenseSplit } from "@/hooks/useExpenses";
 import { DEFAULT_CATEGORIES } from "@/lib/types";
 import { SPLIT_TOLERANCE_KR } from "@/lib/constants";
-import { RecurringSection, RepeatInterval } from "@/components/RecurringSection";
 import { DeleteConfirmationDialog } from "@/components/DeleteConfirmationDialog";
 import { toast } from "sonner";
 
@@ -27,7 +26,6 @@ export function EditExpenseModal({ isOpen, onClose, onSave, onDelete, expense, m
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [date, setDate] = useState("");
   const [paidBy, setPaidBy] = useState("");
-  const [repeat, setRepeat] = useState<RepeatInterval>("none");
   const [useCustomSplit, setUseCustomSplit] = useState(false);
   const [customSplits, setCustomSplits] = useState<Record<string, string>>({});
   const [showAllCategories, setShowAllCategories] = useState(false);
@@ -39,7 +37,6 @@ export function EditExpenseModal({ isOpen, onClose, onSave, onDelete, expense, m
       setDescription(expense.description || "");
       setDate(expense.date);
       setPaidBy(expense.paid_by);
-      setRepeat(expense.repeat || "none");
 
       // Load splits if they exist
       if (expense.splits) {
@@ -158,7 +155,6 @@ export function EditExpenseModal({ isOpen, onClose, onSave, onDelete, expense, m
       date,
       paid_by: paidBy,
       splits,
-      repeat: repeat as ExpenseRepeat,
     });
 
     toast.success("Utgift uppdaterad");
@@ -292,12 +288,6 @@ export function EditExpenseModal({ isOpen, onClose, onSave, onDelete, expense, m
                       className="h-11 text-sm"
                     />
                   </div>
-
-                  {/* Recurring section */}
-                  <RecurringSection
-                    value={repeat}
-                    onChange={setRepeat}
-                  />
 
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">

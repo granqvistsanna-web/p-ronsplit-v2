@@ -5,10 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Income, IncomeType, IncomeRepeat } from "@/hooks/useIncomes";
+import { Income, IncomeType } from "@/hooks/useIncomes";
 import { GroupMember } from "@/hooks/useGroups";
 import { getIncomeTypeIcon, getIncomeTypeLabel } from "@/lib/incomeUtils";
-import { RecurringSection, RepeatInterval } from "@/components/RecurringSection";
 import { DeleteConfirmationDialog } from "@/components/DeleteConfirmationDialog";
 import { toast } from "sonner";
 
@@ -35,7 +34,6 @@ export function EditIncomeModal({
   const [type, setType] = useState<IncomeType>("salary");
   const [note, setNote] = useState("");
   const [date, setDate] = useState("");
-  const [repeat, setRepeat] = useState<RepeatInterval>("none");
   const [includedInSplit, setIncludedInSplit] = useState(true);
   const [recipient, setRecipient] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -47,7 +45,6 @@ export function EditIncomeModal({
       setType(income.type);
       setNote(income.note || "");
       setDate(income.date);
-      setRepeat(income.repeat || "none");
       setIncludedInSplit(income.included_in_split);
       setRecipient(income.recipient);
     }
@@ -78,7 +75,6 @@ export function EditIncomeModal({
       type,
       note: note.trim() || null,
       date,
-      repeat: repeat as IncomeRepeat,
       included_in_split: includedInSplit,
       recipient,
     });
@@ -221,12 +217,6 @@ export function EditIncomeModal({
                       className="h-11 text-sm"
                     />
                   </div>
-
-                  {/* Recurring section */}
-                  <RecurringSection
-                    value={repeat}
-                    onChange={setRepeat}
-                  />
 
                   <div className="flex items-center space-x-2 p-3 border border-border rounded-md">
                     <Checkbox
