@@ -451,12 +451,6 @@ export function AddTransactionModal({
                         />
                       </div>
 
-                      {/* Recurring section for expenses */}
-                      <RecurringSection
-                        value={repeat}
-                        onChange={setRepeat}
-                      />
-
                       <div className="space-y-3">
                         <Label className="text-sm text-muted-foreground">Fördelning</Label>
 
@@ -666,12 +660,6 @@ export function AddTransactionModal({
                           className="h-12 sm:h-11 text-base sm:text-sm"
                         />
                       </div>
-
-                      {/* Recurring section for incomes */}
-                      <RecurringSection
-                        value={repeat}
-                        onChange={setRepeat}
-                      />
 
                       <div className="flex items-center space-x-2 p-3 border border-border rounded-md">
                         <Checkbox
