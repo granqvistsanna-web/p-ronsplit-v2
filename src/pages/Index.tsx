@@ -83,6 +83,7 @@ const Index = () => {
   const [isEditIncomeModalOpen, setIsEditIncomeModalOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
   const [editingIncome, setEditingIncome] = useState<Income | null>(null);
+  const [activitiesLimit, setActivitiesLimit] = useState(5);
 
   const loading = householdLoading || expensesLoading || incomesLoading || settlementsLoading;
 
