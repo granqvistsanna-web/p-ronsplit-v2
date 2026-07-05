@@ -7,10 +7,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { GroupMember } from "@/hooks/useGroups";
 import { DEFAULT_CATEGORIES } from "@/lib/types";
 import { SPLIT_TOLERANCE_KR } from "@/lib/constants";
-import { ExpenseSplit, ExpenseRepeat } from "@/hooks/useExpenses";
-import { IncomeType, IncomeRepeat, IncomeInput, Income } from "@/hooks/useIncomes";
+import { ExpenseSplit } from "@/hooks/useExpenses";
+import { IncomeType, IncomeInput, Income } from "@/hooks/useIncomes";
 import { getIncomeTypeIcon, getIncomeTypeLabel } from "@/lib/incomeUtils";
-import { RecurringSection, RepeatInterval } from "@/components/RecurringSection";
 import { toast } from "sonner";
 import { toOre } from "@/lib/currency";
 import { useAuth } from "@/hooks/useAuth";
@@ -26,13 +25,11 @@ interface AddTransactionModalProps {
     description: string;
     date: string;
     splits?: ExpenseSplit | null;
-    repeat?: ExpenseRepeat;
   }) => void;
   onAddIncome: (income: IncomeInput) => Promise<Income | null>;
   groupId: string;
   members: GroupMember[];
   defaultType?: "expense" | "income";
-  defaultRepeat?: RepeatInterval;
 }
 
 const INCOME_TYPES: IncomeType[] = ["salary", "bonus", "benefit", "fkassa", "bidrag", "other"];
@@ -45,7 +42,6 @@ export function AddTransactionModal({
   groupId,
   members,
   defaultType = "expense",
-  defaultRepeat = "none",
 }: AddTransactionModalProps) {
   const { user } = useAuth();
 
@@ -55,15 +51,13 @@ export function AddTransactionModal({
   // Common fields
   const [amount, setAmount] = useState("");
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
-  const [repeat, setRepeat] = useState<RepeatInterval>(defaultRepeat);
 
-  // Sync repeat with defaultRepeat whenever the modal is opened
+  // Sync transaction type whenever the modal is opened
   useEffect(() => {
     if (isOpen) {
-      setRepeat(defaultRepeat);
       setTransactionType(defaultType);
     }
-  }, [isOpen, defaultRepeat, defaultType]);
+  }, [isOpen, defaultType]);
 
   // Expense-specific fields
   const [category, setCategory] = useState(DEFAULT_CATEGORIES[0].id);
@@ -152,7 +146,6 @@ export function AddTransactionModal({
   const resetForm = () => {
     setAmount("");
     setDate(new Date().toISOString().split("T")[0]);
-    setRepeat(defaultRepeat);
     setCategory(DEFAULT_CATEGORIES[0].id);
     setDescription("");
     setDistributionMode("equal");
