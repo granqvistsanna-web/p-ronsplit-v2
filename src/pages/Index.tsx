@@ -137,7 +137,7 @@ const Index = () => {
 
     return items
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 5);
+      .slice(0, activitiesLimit);
   }, [filteredExpenses, filteredIncomes, settlements, selectedPeriod]);
 
   // Handlers
