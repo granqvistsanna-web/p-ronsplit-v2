@@ -120,7 +120,7 @@ const Index = () => {
   const animatedExpenseWidth = useCountAnimation(visualPercentages.expenseWidth, { duration: 1200, delay: 200 });
 
   // Combine and sort latest activities
-  const latestActivities = useMemo(() => {
+  const allActivities = useMemo(() => {
     const items: Array<{ type: 'expense' | 'income' | 'settlement'; data: Expense | Income | Settlement; date: string }> = [];
 
     filteredExpenses.forEach(expense => {
@@ -135,10 +135,11 @@ const Index = () => {
       items.push({ type: 'settlement', data: settlement, date: settlement.date });
     });
 
-    return items
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, activitiesLimit);
+    return items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }, [filteredExpenses, filteredIncomes, settlements, selectedPeriod]);
+
+  const latestActivities = useMemo(() => allActivities.slice(0, activitiesLimit), [allActivities, activitiesLimit]);
+  const hasMoreActivities = allActivities.length > activitiesLimit;
 
   // Handlers
   const handleAddExpense = useCallback(async (newExpense: {
