@@ -155,7 +155,6 @@ export function EditExpenseModal({ isOpen, onClose, onSave, onDelete, expense, m
       date,
       paid_by: paidBy,
       splits,
-      repeat: repeat as ExpenseRepeat,
     });
 
     toast.success("Utgift uppdaterad");
@@ -289,12 +288,6 @@ export function EditExpenseModal({ isOpen, onClose, onSave, onDelete, expense, m
                       className="h-11 text-sm"
                     />
                   </div>
-
-                  {/* Recurring section */}
-                  <RecurringSection
-                    value={repeat}
-                    onChange={setRepeat}
-                  />
 
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
