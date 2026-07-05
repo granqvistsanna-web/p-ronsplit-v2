@@ -232,7 +232,6 @@ export function AddTransactionModal({
         description,
         date,
         splits,
-        repeat: repeat as ExpenseRepeat,
       });
 
       return true;
@@ -285,7 +284,6 @@ export function AddTransactionModal({
         type: incomeType,
         note: note.trim() || undefined,
         date,
-        repeat: repeat as IncomeRepeat,
         included_in_split: includedInSplit,
       });
 
