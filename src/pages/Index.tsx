@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
+import { ChevronDown } from "lucide-react";
 import { toKronor } from "@/lib/currency";
 import { HeaderMenu } from "@/components/HeaderMenu";
 import { AddFab } from "@/components/AddFab";
