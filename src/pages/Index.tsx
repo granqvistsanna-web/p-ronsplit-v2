@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
+import { ChevronDown } from "lucide-react";
 import { toKronor } from "@/lib/currency";
 import { HeaderMenu } from "@/components/HeaderMenu";
 import { AddFab } from "@/components/AddFab";
@@ -83,6 +84,7 @@ const Index = () => {
   const [isEditIncomeModalOpen, setIsEditIncomeModalOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
   const [editingIncome, setEditingIncome] = useState<Income | null>(null);
+  const [activitiesLimit, setActivitiesLimit] = useState(5);
 
   const loading = householdLoading || expensesLoading || incomesLoading || settlementsLoading;
 
@@ -119,7 +121,7 @@ const Index = () => {
   const animatedExpenseWidth = useCountAnimation(visualPercentages.expenseWidth, { duration: 1200, delay: 200 });
 
   // Combine and sort latest activities
-  const latestActivities = useMemo(() => {
+  const allActivities = useMemo(() => {
     const items: Array<{ type: 'expense' | 'income' | 'settlement'; data: Expense | Income | Settlement; date: string }> = [];
 
     filteredExpenses.forEach(expense => {
@@ -134,10 +136,11 @@ const Index = () => {
       items.push({ type: 'settlement', data: settlement, date: settlement.date });
     });
 
-    return items
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 5);
+    return items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }, [filteredExpenses, filteredIncomes, settlements, selectedPeriod]);
+
+  const latestActivities = useMemo(() => allActivities.slice(0, activitiesLimit), [allActivities, activitiesLimit]);
+  const hasMoreActivities = allActivities.length > activitiesLimit;
 
   // Handlers
   const handleAddExpense = useCallback(async (newExpense: {
@@ -299,6 +302,17 @@ const Index = () => {
           onEditIncome={handleEditIncome}
           onAddClick={() => setIsAddModalOpen(true)}
         />
+        {hasMoreActivities && (
+          <div className="flex justify-center mt-3">
+            <button
+              onClick={() => setActivitiesLimit(prev => prev + 5)}
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors px-4 py-2 rounded-md hover:bg-accent"
+            >
+              Visa fler
+              <ChevronDown size={16} />
+            </button>
+          </div>
+        )}
       </main>
 
       {/* Add FAB */}
